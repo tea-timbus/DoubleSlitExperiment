@@ -13,8 +13,11 @@ bool nearlyEqual(double a, double b, double tolerance) {
     if (a == b) {
         return true; // also covers equal infinities
     }
+    if (!std::isfinite(a) || !std::isfinite(b)) {
+        return false; // NaN, or an infinity compared with anything else
+    }
     const double scale = std::max({1.0, std::abs(a), std::abs(b)});
-    return std::abs(a - b) <= tolerance * scale; // false for NaN and inf
+    return std::abs(a - b) <= tolerance * scale;
 }
 
 } // namespace dse::maths
